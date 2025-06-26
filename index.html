@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine?</title>
+  <link rel="stylesheet" href="s.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.3.2/dist/confetti.browser.min.js"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .background-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url(" bg-after-yes.jpg") no-repeat center center;
+      background-size: cover;
+      filter: blur(20px) brightness(0.6);
+      z-index: -2;
+    }
+
+    .background-clear {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 100%;
+      z-index: -1;
+    }
+
+    .background-clear img {
+      height: 100%;
+      max-width: none;
+    }
+
+    .container {
+      text-align: center;
+      padding-top: 100px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .gif {
+      width: 250px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .question {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 20px 0;
+      color: white;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .button {
+      padding: 15px 30px;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-blur" id="blur-bg" style="display: none;"></div>
+  <div class="background-clear" id="clear-bg" style="display: none;">
+    <img src="bg-after-yes.jpg" alt="Centered Background" />
+  </div>
+
+  <div class="container" id="valentine">
+    <img src="https://media1.tenor.com/m/KusI_nTC1d8AAAAC/hi-waving.gif" class="gif" />
+    <div class="question">Will you be mine?!</div>
+
+    <audio id="valentineMusic" src="Blue.mp3" loop></audio>
+
+    <div class="message" id="message"></div>
+
+    <div class="buttons" id="decisionButtons">
+      <button class="button" id="yes">YES</button>
+      <button class="button" id="no">NO</button>
+    </div>
+  </div>
+
+  <div id="heart-container"></div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const messageText = document.getElementById("message");
+    const audio = document.getElementById("valentineMusic");
+
+    let noCount = 0;
+    const messages = [
+      "Please?",
+      "bagi peluang please!",
+      "Are you sure?",
+      "Think again!",
+      "ngambek laa hmmmm!",
+      "One last chance!",
+      "Pretty please?",
+      "Don’t break my heart... 💔"
+    ];
+
+    noButton.addEventListener("click", () => {
+      if (noCount < messages.length) {
+        messageText.innerText = messages[noCount];
+        noCount++;
+        noButton.style.transform = `scale(${1 - noCount * 0.1})`;
+        yesButton.style.transform = `scale(${1 + noCount * 0.1})`;
+      }
+      if (noCount === messages.length) {
+        noButton.style.display = "none";
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      
+      document.getElementById("valentine").innerHTML = `
+        <img src="https://media.tenor.com/F2SQcVd5fMIAAAAi/hug-couple.gif" class="gif" />
+        <div class="question">YEAYYYYYYY SUKENYE LOVE YOUUUUUUUUUUUUUUU ❤️</div>
+      `;
+
+      
+      document.getElementById("blur-bg").style.display = "block";
+      document.getElementById("clear-bg").style.display = "block";
+
+     
+      audio.play();
+
+      
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+  </script>
+</body>
+</html>
